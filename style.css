@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f2a3f 0%, #0b1e2d 40%, #081520 100%);
+    color: #ffffff;
+}
+
+/* CABEÇALHO */
+
+/* CONTAINER DA PESQUISA */
+
+.barra-pesquisa {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+/* INPUT */
+
+.barra-pesquisa input[type="text"] {
+    width: 350px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 168, 168, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+/* PLACEHOLDER */
+
+.barra-pesquisa input::placeholder {
+    color: #9bbbcf;
+}
+
+/* EFEITO QUANDO CLICA */
+
+.barra-pesquisa input:focus {
+    border: 1px solid #00e0d0;
+    box-shadow: 0 0 10px rgba(0, 224, 208, 0.5);
+}
+
+.cabecalho {
+    padding: 30px 0;
+    text-align: center;
+    background: linear-gradient(to right, #051c2c, #0e3b52);
+    border-bottom: 1px solid rgba(0, 168, 168, 0.3);
+}
+
+.cabecalho img {
+    margin-left: 15px;
+    width: 100px;
+    position: absolute;
+    left: 0;
+}
+.cabecalho img:hover {
+    opacity: 1;
+    transition: 1s;
+    filter: drop-shadow(0 0 8px rgba(0, 224, 208, 0.6));
+}
+
+.cabecalho h1 {
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #00e0d0;
+}
+
+/* ÁREA DOS PERSONAGENS */
+
+.personagens {
+    padding: 60px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* CARD */
+
+.card {
+    background: linear-gradient(145deg, #12293d, #0d2132);
+    width: 260px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: 0.4s ease;
+    border: 1px solid rgba(0, 168, 168, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 168, 168, 0.3);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #00e0d0;
+}
+
+.card p {
+    display: block;
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #b0c4d6;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+
+
+
+/* RODAPÉ */
+
+.footer {
+    margin-top: 60px;
+    padding: 30px;
+    text-align: center;
+    background: #07141f;
+    border-top: 1px solid rgba(0, 168, 168, 0.3);
+    color: #7fa6c2;
+}
