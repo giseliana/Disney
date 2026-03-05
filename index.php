@@ -102,7 +102,7 @@ if ($page < $totalPages) {
 
 
 <div class="footer">
-    <p>© 2026 Catálogo de Personagens Disney</p>
+    <p>© 2026 Catálogo de Personagens Disney.</p>
     <p>Projeto educacional desenvolvido por Giseliana Rodrigues Silva.</p>
     <p>Dados obtidos via API pública.</p>
 </div>
