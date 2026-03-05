@@ -3,11 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <title>Personagens Disney</title>
-    <link rel="stylesheet" href="style.css">
-   <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-
+    <link href="style.css?v=<?php echo rand();?>" type="text/css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
+
+<body>
+
+<div class="cabecalho">
+    <img src="Disney+_logo.svg.png" alt="Logo">
+    <h1>Personagens da Disney</h1>
+</div>
+
+<div class="barra-pesquisa">
+    <input type="text" id="pesquisa" placeholder="Pesquisar personagem...">
+</div>
+
+<?php
+$baseUrl = 'https://api.disneyapi.dev/character';
+$pageSize = 197; // MÁXIMO
+$page = isset($_GET['page']) && is_numeric($_GET['page']) && $_GET['page'] > 0
+        ? (int) $_GET['page']
+        : 1;
+
+// Função para buscar dados
+function buscarPersonagens($url) {
+    $context = stream_context_create(['http' => ['timeout' => 10]]);
+    return json_decode(@file_get_contents($url, false, $context));
+}
+
+// Primeira busca
+$url = $baseUrl . "?page=$page&pageSize=$pageSize";
+$data = buscarPersonagens($url);
+
+// Se der erro
+if (!$data || !isset($data->data)) {
+    echo "Erro ao carregar personagens.";
+    exit;
+}
+
+$totalPages = $data->info->totalPages;
+
+// Se a página for maior que o total, volta pra 1
+if ($page > $totalPages) {
+    $page = 1;
+    $url = $baseUrl . "?page=1&pageSize=$pageSize";
+    $data = buscarPersonagens($url);
+}
+?>
+
+<div class="personagens">
+<?php foreach ($data->data as $personagem): ?>
+    <?php if (!empty($personagem->imageUrl)): ?>
+        <div class="card">
+            <h3><?php echo $personagem->name; ?></h3>
+
+            <p>
+                <strong>Filmes:</strong>
+                <?php
+                echo !empty($personagem->films)
+                    ? implode(", ", $personagem->films)
+                    : "Nenhum";
+                ?>
+            </p>
+
+            <img src="<?php echo $personagem->imageUrl; ?>" 
+                 alt="<?php echo $personagem->name; ?>">
+        </div>
+    <?php endif; ?>
+<?php endforeach; ?>
+</div>
+
+
+<!-- PAGINAÇÃO -->
+<ul class="pagination">
+<?php
+$range = 2;
+
+// Botão anterior
+if ($page > 1) {
+    echo "<li><a href='?page=" . ($page - 1) . "'>&laquo;</a></li>";
+}
+
+// Intervalo inteligente
+$start = max(1, $page - $range);
+$end = min($totalPages, $page + $range);
+
+for ($i = $start; $i <= $end; $i++) {
+    $ativo = ($i == $page) ? "class='ativo'" : "";
+    echo "<li><a href='?page=$i' $ativo>$i</a></li>";
+}
+
+// Botão próximo
+if ($page < $totalPages) {
+    echo "<li><a href='?page=" . ($page + 1) . "'>&raquo;</a></li>";
+}
+?>
+</ul>
+
+
+<div class="footer">
+    <p>© 2026 Catálogo de Personagens Disney</p>
+    <p>Projeto educacional desenvolvido por Giseliana Rodrigues Silva.</p>
+    <p>Dados obtidos via API pública.</p>
+</div>
+
+
+<!-- BUSCA -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const input = document.getElementById("pesquisa");
@@ -17,9 +118,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const termo = input.value.toLowerCase();
 
         cards.forEach(card => {
-            const textoCard = card.innerText.toLowerCase();
+            const nome = card.querySelector("h3").innerText.toLowerCase();
 
-            if (textoCard.includes(termo)) {
+            if (nome.includes(termo)) {
                 card.style.display = "block";
             } else {
                 card.style.display = "none";
@@ -28,69 +129,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
-<body>
-    <script>
-    const inputBusca = document.getElementById('inputPesquisa');
-    const cards = document.querySelectorAll('.card');
 
-    inputBusca.addEventListener('input', () => {
-        const textoDigitado = inputBusca.value.toLowerCase();
-
-        cards.forEach(card => {
-           
-            const nomePersonagem = card.querySelector('h2').textContent.toLowerCase();
-            
-      
-            if (nomePersonagem.includes(textoDigitado)) {
-                card.style.display = "block";
-            } else {
-                card.style.display = "none";
-            }
-        });
-    });
-    </script>
-<div class="cabecalho">
-    <img src="Disney+_logo.svg.png" alt="Logo">
-<h1>Personagens da Disney</h1>
-
-</div>
-
- <div class="barra-pesquisa">
-    <input type="text" id="pesquisa" placeholder="Pesquisar personagem...">
-</div>
-
-<?php
-
-
-$url = "https://api.disneyapi.dev/character?pageSize=17";
-
-$context = stream_context_create(['http' => ['timeout' => 10]]);
-$response = @file_get_contents($url, false, $context);
-
-$data = $response ? json_decode($response, true) : null;
-
-$personagens = $data['data'] ?? [];
-echo "<div class='personagens'>";
-foreach ($personagens as $personagem) {
-    if (isset($personagem['imageUrl']) && !empty($personagem['imageUrl'])) {
-    echo "<div class='card'>";
-    echo "<h3>" . $personagem['name'] . "</h3>";
-    echo "<p><strong>Filmes:</strong> " . implode(", ", $personagem['films']) . "</p>";
-    echo "<img src='" . $personagem['imageUrl'] . "' alt='" . $personagem['name'] . "'>";
-    echo "</div>";
-
-    }
-}
-
-echo "</div>";
-?>
-
-
-
-<div class="footer">
-    <p><p>© 2026 Catálogo de Personagens Disney</p>
-<p>Projeto educacional desenvolvido por Giseliana Rodrigues Silva.</p>
-<p>Dados obtidos via API pública.</p><p>
-</div>
 </body>
 </html>

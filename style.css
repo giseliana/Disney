@@ -121,8 +121,53 @@ body {
     transition: 0.3s ease;
 }
 
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 10px;
+    padding: 0;
+    margin: 50px 0;
+}
 
+.pagination li a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 50px;
+    background: #12293d;
+    border: 1px solid rgba(0, 224, 208, 0.3);
+    color: #00e0d0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
 
+/* Hover */
+
+.pagination li a:hover {
+    background: #00a8a8;
+    color: #081520;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 224, 208, 0.4);
+}
+
+/* Página ativa (adicione class="ativo" no número atual) */
+
+.pagination li a.ativo {
+    background: #00e0d0;
+    color: #081520;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 224, 208, 0.6);
+}
+
+/* Setinhas um pouco maiores */
+
+.pagination li:first-child a,
+.pagination li:last-child a {
+    font-size: 18px;
+    padding: 10px 16px;
+}
 
 /* RODAPÉ */
 
